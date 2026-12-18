@@ -14,7 +14,7 @@
 <style>
   :root { --bg:#0b0613; --ink:#f3f5f8; --soft:#aeb5bf; --dim:#6f7782; --accent:#d9c7ff; --amber:#ffb454; --line:rgba(255,255,255,.12); --pad:64px; }
   body { color:var(--ink); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
-  #jewel { filter:saturate(1.1) brightness(.9); mix-blend-mode:normal; border-radius:28px; box-shadow:0 0 0 4px #ffd166,0 0 120px 20px rgba(138,92,255,.6); }
+  #jewel { filter:contrast(2.5) brightness(1.05); mix-blend-mode:screen; }
   #shade { background:linear-gradient(90deg,transparent 22%,color-mix(in srgb,var(--bg) 82%,transparent) 54%,var(--bg) 82%); }
   .mono { font-family:ui-monospace,"Cascadia Mono",Consolas,monospace; }
   section { padding:0 var(--pad); }
@@ -551,10 +551,10 @@ html body #demo{min-height:0!important;height:auto!important;display:block!impor
 #platform .vs .old li::before{content:"\2715";margin-right:10px}
 #platform .vs .new li::before{content:"\2714";color:#38e08a;margin-right:10px}
 @media (max-width:640px){#platform .vs{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="wow.css?v=1">
+#jewel{filter:none!important;mix-blend-mode:screen!important} #stage.diving #jewel{transform:none!important;transition:none!important}</style><link rel="stylesheet" href="wow.css?v=1">
 </head>
 <body data-start=".62" data-gain=".22" data-slide=".28">
-<div id="stage"><video id="jewel" src="assets/stage.mp4?v=1" webkit-playsinline muted loop playsinline autoplay preload="auto"></video><div id="shade"></div></div>
+<div id="stage"><canvas id="jewel" aria-hidden="true"></canvas><div id="shade"></div></div>
 
 <nav><div class="logo">GRAV1</div>
   <div class="links"><a href="#platform">WHAT IT IS</a><a href="#system">INSIDE</a><a href="#team">THE CREW</a><a href="#what">THE IDEA</a></div>
@@ -653,11 +653,11 @@ html body #demo{min-height:0!important;height:auto!important;display:block!impor
   <div class="gem"><div class="gkick">SET IT UP</div>
   <h2 class="mega">BRING YOUR<br><em>OWN LICENSE.</em></h2>
   <p class="gline">1. Get a free Community license. 2. Install Gravwell. 3. Run GRAV1 and test the connection.</p>
-  <a class="cta huge" href="#hero">WATCH IT AGAIN</a></div></section>
+  <a class="cta huge" id="dive" href="presentation/">ENTER THE BRIEFING &rarr;</a></div></section>
 
 <footer><span>GRAV1 · The new Gravwell · Unofficial concept by Gustavo</span><span>Not affiliated with Gravwell</span><span>Music: &ldquo;Stylish Technology Innovation&rdquo; by Infraction</span></footer>
 </main>
-<script src="mock.js?v=1"></script>
+<script src="jewel.js?v=1"></script><script src="mock.js?v=1"></script>
 <script src="wow.js?v=1"></script>
 <script>
 [].forEach.call(document.querySelectorAll('.crew video, .xrow video'), function (x) {
@@ -734,7 +734,7 @@ html body #demo{min-height:0!important;height:auto!important;display:block!impor
         var until = at + 1 < marks.length ? marks[at + 1] : LEN;
         if (window.santoDemoDone()) t = Math.max(t, until); else t = Math.min(t, until - .05);
       }
-      if (t >= LEN) { running = false; label(); return; }
+      if (t >= LEN) { running = false; label(); window.grav1Dive && window.grav1Dive(); return; }
       var k = at; while (k + 1 < list.length && t >= marks[k + 1]) k++;
       if (k !== at) {
         at = k; from = scrollY; began = t;
@@ -791,4 +791,4 @@ html body #demo{min-height:0!important;height:auto!important;display:block!impor
 })();
 </script>
 
-</body></html>
+<script>document.getElementById('dive').addEventListener('click',function(e){e.preventDefault();window.grav1Dive();});</script></body></html>
