@@ -20,7 +20,7 @@
   });
   var tabs = rail.children;
   /* the approval step waits much longer: nobody gets approved for you */
-  function life() { return at === 4 ? (document.documentElement.classList.contains('touring') ? 5200 : 14000) : 5200; }
+  function life() { return at === 4 ? (document.documentElement.classList.contains('touring') ? 4200 : 14000) : 4200; }
   function show(i) {
     at = i; ms = 0;
     if (i === 0) said = '';
@@ -44,7 +44,7 @@
     if (!seen || document.hidden || (hover && at === 4)) return;
     ms += 100;
     tabs[at].lastChild.style.transform = 'scaleX(' + Math.min(1, ms / life()) + ')';
-    if (ms >= life()) { if (at === 4 && document.documentElement.classList.contains('touring')) said = 'yes'; show((at + 1) % steps.length); }
+    if (ms >= life()) { if (at === 4 && document.documentElement.classList.contains('touring')) said = 'yes'; if (at === steps.length - 1) return; show(at + 1); }
   }, 100);
   show(0);
   new IntersectionObserver(function (e) {
