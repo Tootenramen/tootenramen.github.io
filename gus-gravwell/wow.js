@@ -15,12 +15,12 @@
   steps.forEach(function (s, i) {
     var b = document.createElement('button');
     b.type = 'button'; b.style.setProperty('--c', s[0]); b.innerHTML = s[1] + '<u></u>';
-    b.onclick = function () { show(i); };
+    b.onclick = function () { t0 = Date.now() - i * STEP; run = true; show(i); };
     rail.appendChild(b);
   });
   var tabs = rail.children;
   /* the approval step waits much longer: nobody gets approved for you */
-  function life() { return at === 4 ? 2000 : 1500; }
+  function life() { return at === 4 ? 3500 : 2600; }
   function show(i) {
     at = i; ms = 0;
     if (i === 0) said = '';
@@ -36,23 +36,23 @@
   }
   screen.addEventListener('click', function (e) {
     var a = e.target.getAttribute('data-a');
-    if (a) { said = a; show(5); }
+    if (a) { said = a; t0 = Date.now() - 5 * STEP; run = true; show(5); }
   });
   win.addEventListener('mouseenter', function () { hover = true; });
   win.addEventListener('mouseleave', function () { hover = false; });
-  var started = false, lastT = Date.now(), touring = function () { return document.documentElement.classList.contains('touring'); };
+  var STEP = 1700, t0 = 0, run = false;
   setInterval(function () {
-    var now = Date.now(), dt = Math.min(1000, now - lastT); lastT = now;
-    if (seen) started = true;
-    if (!started) return;
-    ms += dt;
-    tabs[at].lastChild.style.transform = 'scaleX(' + Math.min(1, ms / life()) + ')';
-    if (ms >= life() && at < steps.length - 1) { show(at + 1); }
-  }, 100);
+    if (seen && !run) { run = true; t0 = Date.now(); }
+    if (!run) return;
+    var n = Math.min(steps.length - 1, Math.floor((Date.now() - t0) / STEP));
+    if (n !== at) { try { show(n); } catch (e) {} }
+    var f = Math.min(1, ((Date.now() - t0) % STEP) / STEP);
+    if (tabs[at] && at < steps.length - 1) tabs[at].lastChild.style.transform = 'scaleX(' + f + ')';
+  }, 120);
   show(0);
   new IntersectionObserver(function (e) {
     var now = e[e.length - 1].isIntersecting;
-    if (now && !seen) show(0);
+    if (now && !seen) { show(0); run = false; }
     seen = now;
   }, { threshold: .3 }).observe(win);
 
