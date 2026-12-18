@@ -20,7 +20,7 @@
   });
   var tabs = rail.children;
   /* the approval step waits much longer: nobody gets approved for you */
-  function life() { return at === 4 ? 3500 : 2600; }
+  function life() { return at === 4 ? 2000 : 1500; }
   function show(i) {
     at = i; ms = 0;
     if (i === 0) said = '';
