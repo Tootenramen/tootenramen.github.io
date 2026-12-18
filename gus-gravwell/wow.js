@@ -20,12 +20,12 @@
   });
   var tabs = rail.children;
   /* the approval step waits much longer: nobody gets approved for you */
-  function life() { return at === 4 ? (document.documentElement.classList.contains('touring') ? 4200 : 14000) : 4200; }
+  function life() { return at === 4 ? 3500 : 2600; }
   function show(i) {
     at = i; ms = 0;
     if (i === 0) said = '';
     var s = steps[i], lines = s[4];
-    if (i === 5) lines = ['Login received', 'Case opened, explained and drafted', said === 'yes' ? 'Approved by you' : said === 'no' ? 'Declined by you. Nothing ran.' : 'No answer from you. Nothing ran.'];
+    if (i === 5) lines = ['Login received', 'Case opened, explained and drafted', said === 'yes' ? 'Approved by you' : said === 'no' ? 'Declined by you. Nothing ran.' : 'Approved (simulated approver)'];
     screen.style.setProperty('--c', s[0]);
     screen.innerHTML = '<span class="who2">' + s[2] + '</span><h3>' + s[3] + '</h3>' + lines.map(function (l) { return '<div class="ln">' + l + '</div>'; }).join('') +
       (i === 4 ? '<div class="yesno"><button type="button" data-a="yes">APPROVE</button><button type="button" data-a="no">SAY NO</button></div>' : '');
@@ -40,11 +40,14 @@
   });
   win.addEventListener('mouseenter', function () { hover = true; });
   win.addEventListener('mouseleave', function () { hover = false; });
+  var started = false, lastT = Date.now(), touring = function () { return document.documentElement.classList.contains('touring'); };
   setInterval(function () {
-    if (!seen || document.hidden || (hover && at === 4)) return;
-    ms += 100;
+    var now = Date.now(), dt = Math.min(1000, now - lastT); lastT = now;
+    if (seen) started = true;
+    if (!started) return;
+    ms += dt;
     tabs[at].lastChild.style.transform = 'scaleX(' + Math.min(1, ms / life()) + ')';
-    if (ms >= life()) { if (at === 4 && document.documentElement.classList.contains('touring')) said = 'yes'; if (at === steps.length - 1) return; show(at + 1); }
+    if (ms >= life() && at < steps.length - 1) { show(at + 1); }
   }, 100);
   show(0);
   new IntersectionObserver(function (e) {

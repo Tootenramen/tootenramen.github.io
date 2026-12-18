@@ -10,7 +10,7 @@
 
 
 <meta name="description" content="See it. Ask it. Automate it. An unofficial concept redesign of Gravwell.">
-<script>(function(){var V='3';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){var u=new URL(location.href);if(String(j.v)!==V&&u.searchParams.get('v')!==String(j.v)){u.searchParams.set('v',j.v);location.replace(u.toString());}}).catch(function(){});})();</script><link rel="stylesheet" href="base.css?v=1">
+<script>(function(){var V='5';fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){var u=new URL(location.href);if(String(j.v)!==V&&u.searchParams.get('v')!==String(j.v)){u.searchParams.set('v',j.v);location.replace(u.toString());}}).catch(function(){});})();</script><link rel="stylesheet" href="base.css?v=1">
 <style>
   :root { --bg:#0b0613; --ink:#f3f5f8; --soft:#aeb5bf; --dim:#6f7782; --accent:#d9c7ff; --amber:#ffb454; --line:rgba(255,255,255,.12); --pad:64px; }
   body { color:var(--ink); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
@@ -551,7 +551,11 @@ html body #demo{min-height:0!important;height:auto!important;display:block!impor
 #platform .vs .old li::before{content:"\2715";margin-right:10px}
 #platform .vs .new li::before{content:"\2714";color:#38e08a;margin-right:10px}
 @media (max-width:640px){#platform .vs{grid-template-columns:1fr}}
-#jewel{filter:none!important;mix-blend-mode:screen!important} #stage.diving #jewel{transform:none!important;transition:none!important}</style><link rel="stylesheet" href="wow.css?v=1">
+#jewel{filter:none!important;mix-blend-mode:normal!important} #stage.diving #jewel{transform:none!important;transition:none!important}#platform .xhead{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12vh 5vw}
+#platform .xhead h2{font-size:clamp(3rem,calc(1rem + 10vw),15rem);line-height:.86;letter-spacing:-.03em;margin:.15em 0 .25em}
+#platform .xhead .gkick{font-size:clamp(.9rem,calc(.6rem + 1.4vw),2rem)}
+#platform .xhead p{font-size:clamp(1.2rem,calc(.9rem + 1.5vw),2.4rem);max-width:30em;line-height:1.3}
+</style><link rel="stylesheet" href="wow.css?v=1">
 </head>
 <body data-start=".62" data-gain=".22" data-slide=".28">
 <div id="stage"><canvas id="jewel" aria-hidden="true"></canvas><div id="shade"></div></div>
@@ -652,7 +656,7 @@ html body #demo{min-height:0!important;height:auto!important;display:block!impor
   /* each stop: [element, share of the song] */
   function stops() {
     var out = [];
-    [['#hero', 1.4], ['#live', 4.6], ['#platform .xhead', 1], ['#platform .xrow', 1.5], ['#platform .bento', 1.3], ['#platform .vs', 1], ['#access', 1]].forEach(function (p) {
+    [['#hero', 1.4], ['#live', 2.4], ['#platform .xhead', 1.6], ['#platform .xrow', 1.5], ['#platform .bento', 1.3], ['#platform .vs', 1], ['#access', 1]].forEach(function (p) {
       document.querySelectorAll(p[0]).forEach(function (el) {
         if (!el.classList.contains('deck')) { out.push([el, p[1]]); return; }
         for (var n = 0; n < el.querySelectorAll('.stage').length; n++) out.push([el, p[1], n]);

@@ -23,14 +23,15 @@
   }
   var S0 = 235, t0 = performance.now(), dive = 0, diving = false, dstart = 0, flash = null, done = false;
   function proj(p, s) { var f = 6 / (6 + p[2] * .7); return [W / 2 + p[0] * s * f, H / 2 + p[1] * s * f, f]; }
-  function draw(now) {
+  function draw(now) { try { frame(now); } catch (e) { if (window.console) console.warn('jewel', e); } requestAnimationFrame(draw); }
+  function frame(now) {
     var t = (now - t0) / 1000;
     if (diving) { dive = Math.min(1, (now - dstart) / 4200); if (dive >= 1 && !done) { done = true; location.href = 'presentation/'; } }
     var d = dive * dive, spin = 1 + d * 14, s = S0 * (1 + d * d * 22);
     g.clearRect(0, 0, W, H);
     var gl = g.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, 520 * (1 + d * 3));
     gl.addColorStop(0, 'rgba(190,160,255,' + (.55 + d * .4) + ')'); gl.addColorStop(.4, 'rgba(110,70,220,.22)'); gl.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = gl; g.fillRect(0, 0, W, H);
+    g.fillStyle = gl; g.fillRect(W / 2 - 700, H / 2 - 700, 1400, 1400);
     stars.forEach(function (q) { g.globalAlpha = .35 + .35 * Math.sin(t * 1.3 + q[3]); g.fillStyle = '#fff'; g.fillRect(q[0], q[1], q[2], q[2]); }); g.globalAlpha = 1;
     var ph = reduce ? 0 : t * .35 * spin, tilt = -.35 + Math.sin(t * .2) * .08 + d * 1.1;
     // rings behind, crystal, rings in front
@@ -71,10 +72,9 @@
     });
     var cg = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 120 * (1 + d * 10));
     cg.addColorStop(0, 'rgba(255,255,255,' + (.95) + ')'); cg.addColorStop(.35, 'rgba(210,190,255,.45)'); cg.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = cg; g.fillRect(0, 0, W, H);
+    g.fillStyle = cg; g.fillRect(W / 2 - 700, H / 2 - 700, 1400, 1400);
     ringsPass(true);
     if (diving) { if (!flash) { flash = document.createElement('div'); flash.style.cssText = 'position:fixed;inset:0;z-index:2000;background:#fff;opacity:0;pointer-events:none'; document.body.appendChild(flash); } flash.style.opacity = Math.max(0, (dive - .72) / .28); }
-    requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
   window.grav1Dive = function () {
